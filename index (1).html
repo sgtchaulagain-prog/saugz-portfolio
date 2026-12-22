@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="The personal portfolio of Saugz — student, technology enthusiast and creative thinker.">
   <meta name="theme-color" content="#f8f8f6">
-  <title>Saugz — Student & Tech Enthusiast</title>
+  <title>Saugz — Student &amp; Tech Enthusiast</title>
   <style>
     :root {
       --bg: #f8f8f6;
@@ -35,7 +35,7 @@
     .brand { font-size: 1.25rem; font-weight: 800; letter-spacing: -.07em; }
     .nav-links { display: flex; gap: 26px; align-items: center; color: var(--muted); font-size: .88rem; }
     .nav-links a:hover, .nav-links a.active { color: var(--text); }
-    .menu-btn { display: none; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 13px; }
+    .menu-btn { display: none; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 13px; cursor: pointer; }
     .hero { min-height: 650px; display: grid; align-items: center; padding: 100px 0 110px; }
     .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 650; }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: #66866a; box-shadow: 0 0 0 4px #66866a18; }
@@ -44,7 +44,7 @@
     .hero-copy { max-width: 570px; color: var(--muted); font-size: 1.08rem; }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid var(--text); border-radius: 999px; padding: 12px 19px; font-size: .9rem; font-weight: 650; transition: .2s ease; cursor: pointer; }
-    .btn.primary { background: var(--text); color: white; } 
+    .btn.primary { background: var(--text); color: white; }
     .btn.primary:hover { background: #444; transform: translateY(-2px); }
     .btn.secondary { background: transparent; border-color: var(--line); }
     .btn.secondary:hover { border-color: #aaa; transform: translateY(-2px); }
@@ -66,20 +66,19 @@
     .skill-num { color: #a2a29b; font-size: .75rem; }
     .skill h3 { font-size: 1.05rem; margin: 22px 0 5px; letter-spacing: -.035em; }
     .skill p { color: var(--muted); font-size: .83rem; margin: 0; }
-    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .project { border: 1px solid var(--line); background: var(--surface); border-radius: 18px; overflow: hidden; transition: .2s ease; }
-    .project-art { height: 190px; display: grid; place-items: center; background: #eeeeea; color: #777770; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .project { border: 1px solid var(--line); background: var(--surface); border-radius: 18px; overflow: hidden; transition: .2s ease; display: flex; flex-direction: column; }
+    .project-art { height: 170px; display: grid; place-items: center; background: #eeeeea; color: #777770; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; }
     .project:nth-child(2) .project-art { background: #e9e9e5; }
     .project:nth-child(3) .project-art { background: #f0eee9; }
-    .project:nth-child(4) .project-art { background: #e8e9e7; }
-    .project-body { padding: 22px; }
-    .project-top { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+    .project-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+    .project-top { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
     .project h3 { margin: 0; font-size: 1.12rem; letter-spacing: -.04em; }
     .tag { color: var(--muted); font-size: .72rem; border: 1px solid var(--line); border-radius: 999px; padding: 5px 9px; white-space: nowrap; }
     .project p { color: var(--muted); font-size: .86rem; margin: 12px 0 0; }
+    .project-link-wrap { margin-top: auto; padding-top: 16px; }
     .project-link { display: inline-flex; color: var(--text); font-size: .82rem; font-weight: 650; border-bottom: 1px solid #c9c9c2; padding-bottom: 2px; }
     .project-link:hover { border-color: var(--text); }
-    .note { margin-top: 18px; color: var(--muted); font-size: .8rem; }
     .journey { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
     .journey-card { border-top: 1px solid var(--line); padding-top: 22px; }
     .journey-card h3 { margin: 0 0 8px; font-size: 1.1rem; }
@@ -94,6 +93,9 @@
     footer { padding: 28px 0 36px; display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font-size: .78rem; }
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 900px) {
+      .project-grid { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 760px) {
       .wrap { width: min(100% - 36px, var(--max)); }
       .nav-links { display: none; position: absolute; top: 71px; left: 0; right: 0; padding: 20px 24px 24px; background: var(--bg); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 17px; }
@@ -156,7 +158,7 @@
           <p class="about-text">I'm a <strong>student and technology enthusiast</strong> with interests that sit at the intersection of programming and creativity. I enjoy exploring how things work — from writing code and scripting to creating visual identities and designs. I'm still learning, and that's what makes the process exciting.</p>
           <div class="fact-list">
             <div class="fact"><span>Based in</span><span>Nepal</span></div>
-            <div class="fact"><span>Currently</span><span>Learning & building</span></div>
+            <div class="fact"><span>Currently</span><span>Learning &amp; building</span></div>
             <div class="fact"><span>Focus</span><span>Tech + creativity</span></div>
             <div class="fact"><span>Mindset</span><span>Curious by default</span></div>
           </div>
@@ -193,7 +195,7 @@
             <div class="project-body">
               <div class="project-top"><h3>Caesar Cipher Decrypter</h3><span class="tag">Luau</span></div>
               <p>A basic Caesar cipher experiment for encryption and decryption, written in Luau.</p>
-              <p><a class="project-link" href="https://github.com/sgtchaulagain-prog/Caesar-Luau" target="_blank" rel="noopener noreferrer">View repository ↗</a></p>
+              <div class="project-link-wrap"><a class="project-link" href="https://github.com/sgtchaulagain-prog/Caesar-Luau" target="_blank" rel="noopener noreferrer">View repository ↗</a></div>
             </div>
           </article>
           <article class="project reveal">
@@ -201,19 +203,18 @@
             <div class="project-body">
               <div class="project-top"><h3>Caesar Luau Workbench</h3><span class="tag">Roblox tooling</span></div>
               <p>An interactive cipher workbench with encryption, decryption, character-scope options and a generator for Roblox Luau scripts.</p>
-              <p><a class="project-link" href="https://github.com/sgtchaulagain-prog/Caesar--luau" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a></p>
+              <div class="project-link-wrap"><a class="project-link" href="https://github.com/sgtchaulagain-prog/Caesar--luau" target="_blank" rel="noopener noreferrer">View repository ↗</a></div>
             </div>
           </article>
           <article class="project reveal">
             <div class="project-art">03 — Game</div>
             <div class="project-body">
               <div class="project-top"><h3>Subway Surfers-Style Runner</h3><span class="tag">Kotlin</span></div>
-              <p>A runner-game project inspired by Subway Surfers. The GitHub repository is built with Kotlin; it is a separate game project, not a Roblox experience.</p>
-              <p><a class="project-link" href="https://github.com/sgtchaulagain-prog/Game-ho-laalalalalal" target="_blank" rel="noopener noreferrer">View game repository ↗</a></p>
+              <p>A runner-game project inspired by Subway Surfers, built with Kotlin.</p>
+              <div class="project-link-wrap"><a class="project-link" href="https://github.com/sgtchaulagain-prog/Game-ho-laalalalalal" target="_blank" rel="noopener noreferrer">View repository ↗</a></div>
             </div>
           </article>
         </div>
-        <p class="note reveal">These entries are based on the public repositories visible on your GitHub profile. I found Luau scripting tools and a Kotlin runner-game project, but no published Roblox game experience link in those repositories yet.</p>
       </div>
     </section>
 
@@ -221,7 +222,7 @@
       <div class="wrap">
         <div class="section-head reveal">
           <div><div class="kicker">04 / Journey</div><h2>Learning is the point.</h2></div>
-          <p class="section-intro">The best portfolio grows with its owner. This section can track your education, milestones and next goals.</p>
+          <p class="section-intro">The best portfolio grows with its owner. This section tracks my education, milestones and next goals.</p>
         </div>
         <div class="journey">
           <div class="journey-card reveal"><h3>Education</h3><p>Student currently focused on learning, building strong foundations and exploring interests in technology and creativity.</p></div>
@@ -252,6 +253,7 @@
 
         <div class="fact-list reveal" id="contact-details" style="margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 8px 22px;">
           <div class="fact"><span>Name</span><strong>Saugat Chaulagain</strong></div>
+          <div class="fact"><span>GitHub</span><a href="https://github.com/sgtchaulagain-prog" target="_blank" rel="noopener noreferrer">github.com/sgtchaulagain-prog ↗</a></div>
           <div class="fact"><span>Email</span><a href="mailto:sgtchaulagain@gmail.com">sgtchaulagain@gmail.com ↗</a></div>
           <div class="fact"><span>Phone</span><a href="tel:+9779823477704">+977 9823477704 ↗</a></div>
         </div>
